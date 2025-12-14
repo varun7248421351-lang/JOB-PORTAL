@@ -145,30 +145,29 @@ export default function Signup() {
           {/* Role & Profile Image */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
             {/* Role Selection */}
-            <RadioGroup className="flex items-center gap-8">
-              <div className="flex items-center space-x-2">
-                <Input
-                  type="radio"
-                  name="role"
-                  value="student"
-                  checked={input.role === "student"}
-                  onChange={changeEventHandler}
-                  className="cursor-pointer border-[#3a4557] accent-[#6dd3db]"
-                />
-                <Label className="text-gray-300">Student</Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Input
-                  type="radio"
-                  name="role"
-                  value="recruiter"
-                  checked={input.role === "recruiter"}
-                  onChange={changeEventHandler}
-                  className="cursor-pointer border-[#3a4557] accent-[#6dd3db]"
-                />
-                <Label className="text-gray-300">Recruiter</Label>
-              </div>
-            </RadioGroup>
+          {/* Role Selection */}
+<RadioGroup
+  value={input.role}
+  onValueChange={(value) =>
+    setInput({ ...input, role: value })
+  }
+  className="flex items-center gap-8"
+>
+  <div className="flex items-center space-x-2">
+    <RadioGroupItem value="student" id="student" />
+    <Label htmlFor="student" className="text-gray-300 cursor-pointer">
+      Student
+    </Label>
+  </div>
+
+  <div className="flex items-center space-x-2">
+    <RadioGroupItem value="recruiter" id="recruiter" />
+    <Label htmlFor="recruiter" className="text-gray-300 cursor-pointer">
+      Recruiter
+    </Label>
+  </div>
+</RadioGroup>
+
 
             {/* Profile Image Upload */}
             <div className="flex items-center gap-2 w-full sm:w-auto">
